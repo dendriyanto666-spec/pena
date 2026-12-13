@@ -1,0 +1,59 @@
+/* ============================================================================
+   fonts.css — FINISHING (3 Des 2026)
+   ----------------------------------------------------------------------------
+   Display font: "Variels" by Slide Shoot Type (slideshootype.com).
+   Downloaded from dafont.com/variels.font. Used for headings + top-pick
+   protocol names only (h1, .top-pick h2, .detail-panel h2 via
+   --font-display in app.css). Body text and all numbers stay on the system
+   sans / monospace stacks — the serif never touches data.
+
+   LICENSE (checked 3 Des 2026, recorded here + fonts/VARIELS-LICENSE.txt):
+   - dafont.com lists Variels as "Free for personal use" (2 font files).
+   - The author's note shipped in the download (Variels.txt):
+     "This demo font just for PERSONAL USE ONLY. NO COMMERCIAL USE ALLOWED!"
+     Full version / commercial licence: slideshootype.com/variels-elegant-serif-font/
+   - Use here: non-commercial hackathon demo entry (Solana Foundation
+     Perps + Prediction Markets hackathon). If the project is ever used
+     commercially, buy the commercial licence first and re-check this file.
+
+   Candidates NOT chosen (recorded so nobody re-does this work):
+   - "Perfect Romantic" (TimelessType.co) — demo font, personal use only,
+     no commercial use; strokes too thin/fragile at display size.
+   - "Adjust Smile DEMO VERSION" (TimelessType.co) — demo font, personal
+     use only; too bold/tall, against the "elegan, jangan lebay" brief.
+   - "Elegant" (dafont) — the page found is a different font (handwritten,
+     "inspired by play dough", 74 glyphs, no licence shown); not the AV Type
+     one noted in the first search. "Elegante" (dafont) — the page found is
+     a Techno font by Gustavo Lassala, not a script. Both rejected: wrong
+     font under the same name, wrong style for this project.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Variels";
+  src: url("fonts/variels.woff2") format("woff2"),
+       url("fonts/variels.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================================
+   Wordmark font: "Anallop" by Marvadesign (dafont.com).
+   Used ONLY for the "Pena" wordmark in the header (.brand-name in app.css),
+   to match the intro video (video/src uses the same font). Headings stay on
+   Variels; body and numbers stay on the system stacks.
+
+   LICENSE (checked 4 Des 2026, recorded here + fonts/Anallop-LICENSE.txt):
+   - dafont.com lists Anallop as "Free for personal use".
+   - User (4 Des ~08:29 WIB): "Aman kook gw sering pakek" — no licence
+     action taken. If the project is ever used commercially, buy the
+     commercial licence first and re-check this file.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Anallop";
+  src: url("fonts/Anallop.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

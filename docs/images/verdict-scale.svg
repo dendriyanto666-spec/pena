@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560">
+<rect width="1240" height="560" fill="#0b0d11"/>
+<text x="24" y="40" fill="#e8eaed" font-size="24" font-weight="700" font-family="system-ui, sans-serif">The verdict bar: net profit decides</text>
+<text x="24" y="66" fill="#9aa3af" font-size="14" font-family="system-ui, sans-serif">One bar per venue: the T-bill return on the deposit plus $25 for every hour of work. Net is the modelled drop minus fees.</text>
+<rect x="90.0" y="150" width="106.0" height="56" fill="#3a2026"/>
+<rect x="196.0" y="150" width="291.5" height="56" fill="#3a3220"/>
+<rect x="487.5" y="150" width="662.5" height="56" fill="#1d3320"/>
+<text x="143.0" y="182" fill="#e88a8a" font-size="16" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">SKIP · net ≤ $0</text>
+<text x="341.75" y="182" fill="#e8b34b" font-size="16" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">MARGINAL · $0 &lt; net ≤ bar</text>
+<text x="818.75" y="182" fill="#7dd87d" font-size="16" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">FARM · net &gt; bar</text>
+<line x1="90.0" y1="150" x2="90.0" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="90.0" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$-20</text><line x1="196.0" y1="150" x2="196.0" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="196.0" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$0</text><line x1="328.5" y1="150" x2="328.5" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="328.5" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$25</text><line x1="461.0" y1="150" x2="461.0" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="461.0" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$50</text><line x1="593.5" y1="150" x2="593.5" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="593.5" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$75</text><line x1="726.0" y1="150" x2="726.0" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="726.0" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$100</text><line x1="858.5" y1="150" x2="858.5" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="858.5" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$125</text><line x1="991.0" y1="150" x2="991.0" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="991.0" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$150</text><line x1="1150.0" y1="150" x2="1150.0" y2="212" stroke="#2a2f3a" stroke-width="1"/><text x="1150.0" y="232" fill="#9aa3af" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">$180</text>
+<line x1="450.983" y1="270" x2="450.983" y2="470" stroke="#7dd87d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="440.983" y="262" fill="#7dd87d" font-size="13" font-weight="700" font-family="system-ui, sans-serif" text-anchor="end">Bumpin bar $48</text>
+<line x1="491.581" y1="270" x2="491.581" y2="470" stroke="#e8b34b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="501.581" y="262" fill="#e8b34b" font-size="13" font-weight="700" font-family="system-ui, sans-serif" text-anchor="start">Pascal bar $56</text>
+<text x="24" y="310" fill="#e8eaed" font-size="16" font-weight="700" font-family="system-ui, sans-serif">Bumpin Trade — FARM</text>
+<text x="24" y="332" fill="#9aa3af" font-size="13" font-family="system-ui, sans-serif">Deposit $1,933 · 30 days · T-bill $6.36 + time $41.75 = bar $48.11 · modelled drop $165.58 − fees $1.35</text>
+<rect x="196.0" y="348" width="870.4189999999999" height="26" rx="4" fill="#7dd87d"/>
+<text x="1076.4189999999999" y="367" fill="#7dd87d" font-size="15" font-weight="700" font-family="system-ui, sans-serif">net $164.23 → FARM</text>
+<text x="24" y="420" fill="#e8eaed" font-size="16" font-weight="700" font-family="system-ui, sans-serif">Pascal — MARGINAL</text>
+<text x="24" y="442" fill="#9aa3af" font-size="13" font-family="system-ui, sans-serif">Deposit $878 · 60 days · T-bill $5.77 + time $50.00 = bar $55.77 · modelled drop $29.15 − fees $1.55</text>
+<rect x="196.0" y="458" width="146.27999999999997" height="26" rx="4" fill="#e8b34b"/>
+<text x="352.28" y="477" fill="#e8b34b" font-size="15" font-weight="700" font-family="system-ui, sans-serif">net $27.60 → MARGINAL (short of the $56 bar)</text>
+<text x="24" y="532" fill="#9aa3af" font-size="13" font-family="system-ui, sans-serif">No venue is SKIP on the 4 Dec board — the smallest net is Olive Exchange Perps at $1.79, still above zero. A venue lands on SKIP when its modelled drop does not even cover its fees.</text>
+</svg>

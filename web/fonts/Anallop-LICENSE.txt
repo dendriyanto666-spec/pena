@@ -1,0 +1,11 @@
+Font: Anallop (by Marvadesign / MarvaType)
+Source: https://www.dafont.com/anallop.font
+Downloaded: 2026-12-04
+License (from dafont page / Font Use Agreement):
+- This demo font is ONLY FOR PERSONAL USE. NO COMMERCIAL USE ALLOWED.
+- A license is required for promotional or commercial use.
+- License details: https://marvatype.com/license/
+- Full product: https://marvatype.com/product/anallop-sans-serif-font/
+- Author site: https://marvatype.com
+Note: a public hackathon submission / demo video may count as promotional use;
+check with the author or buy a license before using this font in the submitted video.

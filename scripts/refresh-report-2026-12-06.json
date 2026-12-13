@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-06",
+  "changed": true,
+  "builder_ok": true,
+  "board_rows": 17,
+  "board_checksum": "73d683189235185fe9377b395b38df4828367253da54e416c05ba0982f632ce6",
+  "verdicts": {
+    "FARM": 4,
+    "MARGINAL": 13
+  },
+  "top_pick": {
+    "name": "TurboFlow Perps",
+    "slug": "turboflow-perps",
+    "net_per_hour_usd": 96.97
+  },
+  "old_top_pick": {
+    "name": "TurboFlow Perps",
+    "slug": "turboflow-perps",
+    "net_per_hour_usd": 96.97
+  },
+  "top_pick_changed": false,
+  "verdict_changes": [],
+  "rank_changes": [],
+  "field_changes": 15,
+  "venues_changed": 13,
+  "changes": [
+    [
+      "wasabi-perps",
+      "tvl_usd",
+      292399.38140569127,
+      292512.12452050485
+    ],
+    [
+      "wasabi-perps",
+      "change_7d",
+      -11.137848331810886,
+      -10.89881095411016
+    ],
+    [
+      "jupiter-perpetual-exchange",
+      "mcap_usd",
+      641834262,
+      644538923
+    ],
+    [
+      "gmx-solana",
+      "mcap_usd",
+      69968710,
+      69867867
+    ],
+    [
+      "drift-trade",
+      "mcap_usd",
+      4755662,
+      4827660
+    ],
+    [
+      "flashtrade",
+      "mcap_usd",
+      84767,
+      84770
+    ],
+    [
+      "dual-finance",
+      "mcap_usd",
+      14547913,
+      14654471
+    ],
+    [
+      "mango-markets-v4-perps",
+      "mcap_usd",
+      30929360,
+      31073409
+    ],
+    [
+      "parcl-v2",
+      "mcap_usd",
+      3720970,
+      3736457
+    ],
+    [
+      "parcl-v3",
+      "mcap_usd",
+      3720970,
+      3736457
+    ],
+    [
+      "hxro-network",
+      "mcap_usd",
+      623455,
+      623479
+    ],
+    [
+      "mango-markets-v3",
+      "mcap_usd",
+      30929360,
+      31073409
+    ],
+    [
+      "zeta",
+      "mcap_usd",
+      110481,
+      110477
+    ],
+    [
+      "gmx-solana",
+      "open_interest_usd",
+      146079373.95,
+      128140241.17
+    ],
+    [
+      "phoenix-perp",
+      "open_interest_usd",
+      45296604.54,
+      45253738.03
+    ]
+  ],
+  "sources_ok": {
+    "defillama_protocols": true,
+    "coingecko_markets": true,
+    "defillama_fees": true,
+    "coingecko_oi": true
+  },
+  "notes": [
+    "funding_rate_pct_8h NOT refreshable (CoinGecko derivatives returns no tickers) — kept old",
+    "push retried once by cron run after connector-write lock; failed again"
+  ],
+  "push_ok": false,
+  "push_sha": null
+}

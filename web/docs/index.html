@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pena - Solana Perps Radar - Documentation</title>
+<meta name="description" content="Pena ranks every Solana perps venue without a token, prices what a token would be worth, and tells you whether farming it pays. Full documentation.">
+<link rel="icon" href="../logo-s.png">
+<style>
+:root {
+  --bg: #0b0d11; --surface: #12151c; --surface-2: #171b24;
+  --text: #e8eaed; --muted: #9aa3af; --border: #2a2f3a;
+  --accent: #7dd87d; --amber: #e8b34b; --red: #e88a8a; --blue: #8ab4f8;
+  --purple: #9b29b4; --font-display: 'Variels', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2);
+  padding: 1px 6px; border-radius: 5px; }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 40px 0; }
+img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); }
+table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--surface); }
+tr:nth-child(even) td { background: var(--surface); }
+blockquote { border-left: 3px solid var(--accent); margin: 20px 0; padding: 4px 18px;
+  background: var(--surface); border-radius: 0 10px 10px 0; color: var(--text); }
+.topbar { position: sticky; top: 0; background: rgba(11,13,17,0.92);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); z-index: 10; }
+.topbar-inner { max-width: 860px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; gap: 12px; }
+.topbar img.logo { width: 32px; height: 32px; border: 0; border-radius: 8px; }
+.topbar .brand { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.topbar .tag { color: var(--muted); font-size: 13px; }
+.topbar nav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.15; margin: 8px 0 12px; }
+h2 { font-size: 26px; margin: 48px 0 12px; padding-top: 8px;
+  border-top: 1px solid var(--border); }
+h3 { font-size: 19px; margin: 28px 0 8px; }
+h2:first-of-type { border-top: 0; }
+p { margin: 12px 0; }
+ul, ol { margin: 12px 0; padding-left: 24px; }
+li { margin: 5px 0; }
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 24px; margin: 24px 0; }
+.toc ol { margin: 6px 0; }
+.toc a { color: var(--text); }
+.toc a:hover { color: var(--accent); }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.badge { background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 4px 12px; font-size: 13px; color: var(--muted); }
+.badge b { color: var(--accent); font-weight: 600; }
+.caption { color: var(--muted); font-size: 13px; margin-top: -8px; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 24px 48px; color: var(--muted);
+  font-size: 13px; border-top: 1px solid var(--border); padding-top: 20px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <img class="logo" src="../logo-s.png" alt="Pena logo">
+    <span class="brand">Pena</span>
+    <span class="tag">Solana Perps Radar - Docs</span>
+    <nav>
+      <a href="../">Web app</a>
+      <a href="https://t.me/penasol_bot">Bot</a>
+      <a href="https://github.com/SlametKoplingg/pena">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<h1>Pena - Solana Perps Radar</h1>
+<p><strong>The last word on Solana perps. Find the farm, skip the noise.</strong></p>
+<p>Pena ranks every perpetuals venue on Solana that has no token yet, prices what a token would be worth if one launches, and tells you in plain words whether farming it is worth your time and money. It runs as a <a href="https://pena-beta.vercel.app/">web app</a> and a <a href="https://t.me/penasol_bot">Telegram bot</a>.</p>
+<ul><li><strong>Web app:</strong> https://pena-beta.vercel.app/</li><li><strong>Telegram bot:</strong> <a href="https://t.me/penasol_bot">@penasol_bot</a></li><li><strong>Source code:</strong> https://github.com/SlametKoplingg/pena</li><li><strong>Snapshot:</strong> 4 December 2026, refreshed daily at 07:00 WIB</li><li><strong>Board today:</strong> 17 pre-token venues ranked, <strong>4 FARM / 13 MARGINAL / 0 SKIP</strong></li><li><strong>Top pick today:</strong> Bumpin Trade, <strong>$98.34 per hour</strong> (net $164.23)</li><li><strong>Model version:</strong> pena-1</li></ul>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#1-what-is-pena">What is Pena</a></li><li><a href="#2-who-it-is-for">Who it is for</a></li><li><a href="#3-the-12-features">The 12 features</a></li><li><a href="#4-how-it-works">How it works</a></li><li><a href="#5-how-to-use-it">How to use it</a></li><li><a href="#6-advantages">Advantages</a></li><li><a href="#7-weaknesses-and-how-they-are-handled">Weaknesses and how they are handled</a></li><li><a href="#8-faq">FAQ</a></li><li><a href="#appendix-the-full-board-4-december-2026">Appendix: the full board, 4 December 2026</a></li></ol>
+<hr>
+<h2 id="1-what-is-pena">1. What is Pena</h2>
+<p>Solana has the busiest perpetuals scene in crypto, but it is scattered. Dozens of perps venues run on Solana, some with a token already, some without. The ones without a token are the interesting ones for a farmer: if they ever launch a token, early users are often the ones who get rewarded. The problem is knowing which ones are worth the effort.</p>
+<p>Checking this by hand means opening forty-nine protocol pages, comparing TVL numbers that are measured differently, guessing what a token would be worth, and then doing the arithmetic on deposit size, fees, and time. Nobody does that properly, so most people farm by rumour: whatever is loud on social media, whatever a friend mentioned, whatever paid for attention.</p>
+<p>Pena does the boring work instead. It takes a snapshot of 49 Solana perps protocols, fits a pricing model on the 42 tokenised peers that already have a market cap, and turns each pre-token venue into one number: its <strong>implied value</strong>, the market cap its token would plausibly have if it launched. Then it runs a farm test on that number. A venue is <strong>FARM</strong> only when the modelled reward clears a real bar: the risk-free return on the same money plus $25 for every hour of your time. If the reward is positive but does not clear the bar, it is <strong>MARGINAL</strong>. If it does not even cover its fees, it is <strong>SKIP</strong>.</p>
+<p>The answer is always shown with its workings. Every row carries its TVL, its fitted multiple, its token odds, its likely value range, its rank range across 200 bootstrap refits, and a 10-step farm plan with a dollar cost and a time cost per step. Nothing is hidden behind a score. If the model is wrong, you can see exactly where it is wrong.</p>
+<p>Pena was built for the <strong>Solana Perps and Prediction Markets Hackathon</strong> (deadline 9 December 2026, 04:00 WIB; $51,000 prize pool; judges World, Phoenix, Solflare) in the <strong>Perps</strong> vertical, category <strong>Trading: bots and agents</strong>. The hackathon asks for a real product people want to use, a working end-to-end demo, a reason it belongs on Solana, and quality of execution. Pena answers each of those in order: the product is a decision tool for the busiest perps chain, the demo runs on the web and in Telegram today, and the whole point is Solana&#x27;s perps scene.</p>
+<h3 id="the-problem-in-one-paragraph">The problem, in one paragraph</h3>
+<p>Perps on Solana are fragmented across 49 protocols with different sizes, ages, categories, and chains. A farmer&#x27;s real question is not &quot;which venue is biggest&quot; but &quot;which venue pays me enough for my time and capital if a token launches&quot;. That question needs a price for something that does not exist yet, a probability that it ever exists, and a cost model for the farming itself. Pena answers all three from the same data, in one place, refreshed every day.</p>
+<hr>
+<h2 id="2-who-it-is-for">2. Who it is for</h2>
+<p><strong>Perps traders who farm airdrops.</strong> You already trade perps on Solana and you want to know where your capital and your hours earn the most if a token launches. Pena ranks the venues, sizes the deposit, and hands you a 10-step plan with an exit rule. Example: on the 4 December board, Bumpin Trade pays $98.34 an hour on a $1,933 deposit, while Phoenix, the biggest venue by implied value, pays $41.85 an hour. Size and pay are not the same thing, and Pena shows you both.</p>
+<p><strong>Beginners who have never farmed.</strong> The default view is simple on purpose: a top pick, a verdict, a profit per hour, and plain language. No jargon, no unexplained numbers. A beginner can open the web app, read &quot;Bumpin Trade, FARM, $98 an hour&quot;, tap the row, and follow ten steps. The detail panel explains every figure in sentences, not formulas.</p>
+<p><strong>Experienced farmers and analysts.</strong> Pro mode opens the full table: TVL, 7-day change, no-token age, token odds, if-it-launches value, implied value, and the model evidence strip (walk-forward miss, range honesty, Brier score, terms kept, bootstrap refits). Filters, sliders, CSV/JSON export, and shareable URLs let you test your own scenario: a different deposit, a different drop share, a different horizon.</p>
+<p><strong>Telegram users.</strong> Everything the web app does is also in <a href="https://t.me/penasol_bot">@penasol_bot</a>: <code>/top</code> for today&#x27;s pick, <code>/check &lt;name&gt;</code> for one venue, <code>/farm &lt;name&gt;</code> for the full 10-step plan, <code>/board</code> for the ranking. The bot is for people who live in Telegram and want an answer without opening a browser.</p>
+<p><strong>What Pena is not.</strong> It is not a trading signal, not financial advice, and not a promise that any token will launch. It never says a token <em>will</em> launch. It says: <em>if</em> one launches, here is the plausible value, here is the chance, and here is whether the farm pays. The page never says a token will launch.</p>
+<hr>
+<h2 id="3-the-12-features">3. The 12 features</h2>
+<p>Every feature below is live in the product today. Each one is explained with a concrete example from the real 4 December 2026 board.</p>
+<h3 id="31-ranking-by-category-with-comparables-and-chain-breadth">3.1 Ranking by category, with comparables and chain breadth</h3>
+<p>The board is not one flat list. Each venue is priced against its own category peers, and the detail panel shows the four nearest priced peers with their genuine held-out multiples, so you can see whether a venue is cheap or expensive relative to things like it.</p>
+<p>Example: Bumpin Trade is a Derivatives venue on Solana. Its fitted multiple is built from the 42 tokenised peers, adjusted by the kept terms (size curve, category effect, 7-day growth, age). Its category multiple, the median market-cap-to-TVL ratio of live-token Derivatives peers, is shown separately in the detail panel, so the category effect is visible rather than buried inside one number.</p>
+<h3 id="32-chain-and-watchlist-filter-with-a-coverage-panel-that-names-what-is-missing">3.2 Chain and watchlist filter, with a coverage panel that names what is missing</h3>
+<p>The board covers a watchlist of 16 protocols. The coverage panel says exactly which ones are ranked and which ones are not, and the manifest carries a checksum (SHA-256) of the board so a stale or tampered copy is detectable. The panel also names the 7 watchlist slugs that already have a token and therefore live in the live-token view, not on the board.</p>
+<p>Example: on 4 December the coverage panel reads &quot;Watchlist covered 9 / 9, pre-token rows scored 17, worth farming 4 of 17, live-token protocols set aside 22&quot;. The protocol accounting bar splits all 49 snapshot protocols into four groups: 17 ranked pre-token, 22 token trades (priced comparators), 7 with no TVL recorded, 3 left out by the house rules. Nothing is silently dropped.</p>
+<h3 id="33-a-farm-plan-that-is-concrete-not-generic">3.3 A farm plan that is concrete, not generic</h3>
+<p>Every FARM and MARGINAL row carries a 10-step plan with a dollar cost and a time cost per step, a pool link and a claim link taken from the venue&#x27;s own official page, and an exit rule. No contract address and no APR is ever printed, because both go stale and both are how people get phished.</p>
+<p>Example: <code>/farm bumpin-trade</code> costs $1,934.35 and takes about 1 hour 40 minutes: set up a fresh wallet ($0, 5 min), verify Bumpin Trade from its official page (https://www.bumpin.trade/), fund the wallet with USDC, read the risk first, deposit $1,883 of USDC as margin, deepen once with $50 more, touch the position once a week, watch the exit rule, keep a farm log, and claim only from the link the protocol itself publishes. The exit rule is explicit: leave if TVL falls below $2M, if withdrawals pause, or if a week&#x27;s funding cost jumps past $10.</p>
+<h3 id="34-efficiency-per-dollar-and-per-hour-plus-exit-breakeven-and-worst-case">3.4 Efficiency per dollar and per hour, plus exit, breakeven, and worst case</h3>
+<p>Each row shows net profit, net per hour, and the farm block breaks the verdict into its parts: at-risk capital, fees, modelled drop, net, hands-on time, and net per hour. The breakeven is the sunk gas and fees; the worst case is the whole outlay. The web sliders re-price the plan from the row&#x27;s own steps, so changing the deposit or the drop share changes the verdict live.</p>
+<p>Example: Bumpin Trade&#x27;s farm block reads &quot;FARM: $1,933 for 4.3 weeks buys modelled drop $166 for $1 fees and 1.7h work, net $164, $98/h, vs $6 from same money in a 4% T-bill&quot;. Pascal&#x27;s reads the same shape with smaller numbers: deposit $878, net $27.60, $13.80/h, against a bar of $55.77, so it is MARGINAL. The comparison is always against the same money sitting in a T-bill, not against zero.</p>
+<h3 id="35-a-detail-panel-beside-the-board">3.5 A detail panel beside the board</h3>
+<p>Clicking any row opens a detail panel next to the board with every number for that venue in one place: how the figure is made (TVL, base multiple, size curve, category effect, value if the token launches, token odds, implied value, likely range, wide range, rank across bootstrap refits), the venue&#x27;s live data (funding, open interest, fees, with &quot;not reported&quot; stated plainly where the feed has none), the farm verdict, and the 10-step plan.</p>
+<p>Example: Bumpin Trade&#x27;s detail panel shows TVL $3.8M, value if the token launches $12.4M, token odds x0.37, implied $4.6M, likely range P25-P75 $1.3M-$20.7M, wide range P10-P90 $346K-$80.7M, and rank 3-4 across 200 bootstrap refits.</p>
+<h3 id="36-a-coverage-panel-that-accounts-for-all-49-protocols">3.6 A coverage panel that accounts for all 49 protocols</h3>
+<p>The accounting bar and the coverage panel together account for every protocol in the snapshot. 17 are ranked, 22 already have a token and serve as priced comparators, 7 recorded no TVL, and 3 were left out by the house rules (the five sunset venues FlashTrade, Adrena, Zeta, Mango V3 and Mango V4 are never used as live comparators). The board checksum is printed in the data file so any copy can be checked.</p>
+<p>Example: the 4 December accounting bar reads &quot;Ranked - pre-token 17, Token trades - priced comp 22, No TVL recorded 7, Left out by the house rules 3&quot;, which sums to 49.</p>
+<h3 id="37-model-evidence-on-the-page-not-in-a-footnote">3.7 Model evidence on the page, not in a footnote</h3>
+<p>The web app prints its own evidence: the model version (pena-1), the held-out test results, the range-honesty numbers, the Brier score, the terms kept, the bootstrap refit count and seed, a sensitivity table (what happens to the ranking when one weight moves 20%, measured by Spearman rank correlation and top-10 stability), and a name-blind check (re-running the model with venue names hidden; on 4 December all 17 values were unchanged, which means the ranking does not depend on names).</p>
+<p>Example: the evidence strip in pro mode shows walk-forward miss x2.63 (flat x10.18), range honesty 43% - 71% (walk-forward, stated 50% - 80%), Brier 0.218, terms kept 5 of 6, worth farming 4 of 17, watchlist ranked 9 / 9.</p>
+<h3 id="38-theme-fields-the-model-version-travels-with-the-data">3.8 Theme fields: the model version travels with the data</h3>
+<p>The data file carries <code>model_version: &quot;pena-1&quot;</code> and all model constants alongside the board, so the web app, the bot, and anyone reading the data all agree on which model produced which numbers. A future model version will be a new version string, not a silent change.</p>
+<h3 id="39-heldout-tests-leaveoneout-and-walkforward">3.9 Held-out tests: leave-one-out and walk-forward</h3>
+<p>The fitted multiple is not judged on the data it was fitted on. Two held-out tests run on the 42 tokenised peers: leave-one-out (fit on 41, predict the 42nd, repeat for all 42) and walk-forward (fit on the earlier listings, predict the later 14). A term is kept only if it lowers the median multiplicative miss in <strong>both</strong> tests. Four of the five extra terms survive: size curve, 7-day TVL growth, category effect, and age. Chain count was tested and rejected: it made leave-one-out worse (x4.95) and walk-forward much worse (x5.36).</p>
+<p>Example: the full model misses by x4.12 leave-one-out and x2.63 walk-forward, against x5.76 and x10.18 for the flat median with no terms. The model is wrong by a factor of two to four on a typical venue, and it says so on the page.</p>
+<h3 id="310-token-odds-with-a-brier-score-against-the-base-rate">3.10 Token odds, with a Brier score against the base rate</h3>
+<p>Token odds are not a guess. They come from the peers&#x27; record: of 47 peers, 20 launched a token, a base rate of 42.55%. The odds for a venue are its age cohort&#x27;s launch rate blended with its category&#x27;s launch rate, precision-weighted with the global base rate as a prior. The result is six odds values from 0.32 to 0.52. The Brier score (0.218 in-sample, 0.241 held out) beats the base-rate score of 0.245, so the odds carry a little signal, not much.</p>
+<p>Example: Wasabi Perps and Lavarage both carry 48% odds, the highest on the board, because their age cohort and category launch more often. Phoenix carries 34% despite being the largest venue, because its cohort launches less often. Implied value is the if-it-launches value times the odds, and both numbers are shown: Phoenix would be worth $38.87M if it launches, $13.17M after odds.</p>
+<h3 id="311-range-honesty-measured-not-assumed">3.11 Range honesty, measured, not assumed</h3>
+<p>The printed ranges (P25-P75 and P10-P90) come from 200 bootstrap refits, but bootstrap spread alone is far narrower than how wrong the model actually is, so the ranges are widened to the model&#x27;s own held-out error (the leave-one-out residuals). Then the honesty of those ranges is measured: what share of later-listed caps actually fell inside them. Leave-one-out, 47.6% fell inside P25-P75 (stated 50%) and 76.2% inside P10-P90 (stated 80%). Walk-forward, 42.9% and 71.4%. The ranges are slightly too narrow, and the page prints the miss rather than hiding it.</p>
+<h3 id="312-bootstrap-refits-200-of-them-seeded">3.12 Bootstrap refits: 200 of them, seeded</h3>
+<p>The whole model is refitted 200 times on resampled peers with a fixed seed (20261203), so the result is reproducible. Each row gets a rank range from those refits: the 10th to 90th percentile of its bootstrap ranks. That is why the board shows ranges like &quot;Bumpin 3-4&quot; and &quot;Pascal 5-9&quot; instead of a single rank. A venue whose rank range is wide is a venue the model is unsure about, and the board says so.</p>
+<p>Example: Phoenix is rank 1-1, the only venue the model is sure about at the top. Pascal is 5-9, five places of uncertainty. Pokeliquid is 17-17, sure at the bottom.</p>
+<hr>
+<h2 id="4-how-it-works">4. How it works</h2>
+<p><img src="images/flowchart.svg" alt="How Pena turns raw data into a verdict" loading="lazy"></p>
+<h3 id="step-1-collect-the-data">Step 1. Collect the data</h3>
+<p>Two public feeds, refreshed every day:</p>
+<ul><li><strong>DeFiLlama</strong> (<code>/api/protocols</code>): TVL, 7-day TVL change, 24h fees, and the date each protocol was first listed. TVL here is the protocol&#x27;s <strong>total</strong> TVL across all chains, as DeFiLlama reports it, not Solana-only TVL. That is a deliberate choice, documented as a limitation in section 7.</li><li><strong>CoinGecko</strong> (free API, no key): market caps for the live-token protocols, used to verify token IDs and to price the peers; and the derivatives feed for open interest and funding rates, where venues report them.</li></ul>
+<p>The result is a snapshot of <strong>49 Solana perps protocols</strong> dated 4 December 2026. Sixteen of them are on the watchlist (at least $100K of TVL and no token on record). Twenty-two already have a token. Seven recorded no TVL. Three were left out by the house rules.</p>
+<h3 id="step-2-fit-the-pricing-model-on-the-peers-that-already-have-a-token">Step 2. Fit the pricing model on the peers that already have a token</h3>
+<p>The 42 tokenised peers are the training set. For each peer, Pena knows its TVL and its market cap, so it knows the market-cap-to-TVL multiple the market actually paid. The model is a ridge regression on log market cap, with terms for size (log TVL), 7-day TVL growth, category, and age (years listed). Each candidate term is tested in both held-out tests (section 3.9) and kept only if it helps in both. The flat median multiple across the 42 peers is the starting point; the kept terms adjust it per venue.</p>
+<p>The fitted multiple is the model&#x27;s answer to &quot;what multiple would the market pay for a venue like this one&quot;. The median multiple is around x4, clamped by the comparables band.</p>
+<h3 id="step-3-price-the-token-odds">Step 3. Price the token odds</h3>
+<p>Separately, Pena asks how likely a venue is to launch a token at all. The peers&#x27; record says 20 of 47 launched, a 42.55% base rate. A venue&#x27;s odds come from its age cohort&#x27;s launch rate and its category&#x27;s launch rate, blended with the base rate as a prior. The six odds values on the board run from 0.32 to 0.52.</p>
+<h3 id="step-4-compute-the-implied-value">Step 4. Compute the implied value</h3>
+<p>For each pre-token venue:</p>
+<pre><code>if it launches  = TVL x fitted multiple
+implied value   = if it launches x token odds</code></pre>
+<p>Both numbers are shown. Phoenix, the largest venue, would be worth $38.87M if it launches and $13.17M after its 34% odds. Bumpin Trade would be worth $12.4M if it launches and $4.61M after its 37% odds. The board is ordered by implied value, strongest first, and the rank range from the 200 bootstrap refits is shown beside each rank.</p>
+<h3 id="step-5-run-the-farm-test">Step 5. Run the farm test</h3>
+<p>Implied value alone does not make a farm. Pena sizes a deposit for each venue, <strong>0.05% of its TVL, between $50 and $2,000</strong>, plus one deepen top-up ($50 if the base deposit is $150 or more, otherwise $25). Then:</p>
+<pre><code>modelled drop = (deposit / TVL) x implied value x 7%
+net           = modelled drop - gas and fees
+bar           = T-bill return on the deposit (4% x hold days / 365)
+              + $25 x total hours of work</code></pre>
+<p>The verdict follows from net against the bar:</p>
+<ul><li><strong>FARM</strong> when net beats the bar. The farm pays more than the same money in a T-bill and more than $25 an hour for your time.</li><li><strong>MARGINAL</strong> when net is positive but does not clear the bar. The farm makes money, just not enough to be worth it at this size.</li><li><strong>SKIP</strong> when net is zero or negative. The modelled drop does not even cover the fees.</li></ul>
+<p><img src="images/verdict-scale.svg" alt="The verdict bar: net profit decides" loading="lazy"></p>
+<p>Two worked examples from the real board:</p>
+<p><strong>Bumpin Trade, FARM.</strong> Deposit $1,933, hold 30 days. T-bill return $6.36, time cost $41.75 (1.7 hours at $25), so the bar is $48.11. Modelled drop $165.58, fees $1.35, net $164.23, which is $98.34 an hour. Net clears the bar by more than three times, so it is FARM, and because it has the highest net per hour of the four FARM rows, it is the top pick.</p>
+<p><strong>Pascal, MARGINAL.</strong> Deposit $878, hold 60 days. T-bill return $5.77, time cost $50.00 (2 hours), so the bar is $55.77. Modelled drop $29.15, fees $1.55, net $27.60, which is $13.80 an hour. Net is positive, so it is not SKIP, but it is about half the bar, so it is MARGINAL.</p>
+<p>The top pick rule is one rule everywhere, web and bot: the FARM row with the highest net per hour. That is Bumpin Trade on 4 December, not Phoenix, even though Phoenix is rank 1 by implied value. Biggest and best-paying are different questions, and Pena answers the second one.</p>
+<h3 id="step-6-publish-to-the-web-app-and-the-bot">Step 6. Publish to the web app and the bot</h3>
+<p>The model output becomes three files: <code>board.json</code> (the 17 rows with all model and farm numbers), <code>data.js</code> (the same data for the web app, plus the model constants and evidence), and <code>manifest.json</code> (snapshot date, source, and the board checksum). The web app reads <code>data.js</code>; the Telegram bot reads <code>board.json</code>. Both show the same numbers, because they read the same build.</p>
+<h3 id="step-7-refresh-every-day">Step 7. Refresh every day</h3>
+<p>A daily refresh runs at <strong>07:00 WIB</strong>. It re-fetches TVL, 7-day change, market caps, fees, and open interest from DeFiLlama and CoinGecko, updates only the moving fields in the snapshot, and rebuilds the board. Verified metadata, listing dates, token status, venue URLs, is never overwritten by the refresh. If a feed fails, the old number is kept and the refresh is retried; a number is never invented. The first refresh on 4 December changed 102 fields across 41 venues; the verdict counts stayed 4 FARM / 13 MARGINAL / 0 SKIP, the top pick stayed Bumpin Trade ($97.15 to $98.34 an hour), and the only rank change was Bumpin and BULK swapping places 3 and 4.</p>
+<p>The peer fit set (the 42 peers from 3 December) is not re-fitted daily. Only the venue data moves. A full peer re-fit is separate work, because it needs judgement about which peers still belong in the set.</p>
+<hr>
+<h2 id="5-how-to-use-it">5. How to use it</h2>
+<h3 id="51-the-web-app">5.1 The web app</h3>
+<p>Open https://pena-beta.vercel.app/. No account, no wallet connection, nothing to install.</p>
+<p><img src="images/web-board.png" alt="The Pena web board in simple mode, 4 December 2026" loading="lazy"></p>
+<p><strong>Simple mode (the default).</strong> The page opens with one question, &quot;Which Solana perps are worth farming?&quot;, the top pick (Bumpin Trade, $98 an hour), the verdict counts (4 FARM / 13 MARGINAL / 0 SKIP), and the 17 rows in rank order. Below the board are three sliders: deposit, drop share (default 7.0%), and horizon (default 8 weeks). Moving a slider re-prices every row live, because the verdict is computed from the row&#x27;s own numbers, not from a fixed table.</p>
+<p><strong>Click a row.</strong> The detail panel opens beside the board with the full workings for that venue: how the figure is made, the venue&#x27;s live data, the farm verdict with its cost breakdown, and the 10-step plan. The panel also shows the nearest priced peers, so you can check the model&#x27;s homework.</p>
+<p><strong>Pro mode.</strong> The toggle at the top right switches to a dense table (TVL, 7-day change, no-token age, token odds, if-it-launches value, implied value) and the evidence strip: walk-forward miss, range honesty, Brier score, terms kept, verdict counts, and watchlist coverage. Pro mode also shows the protocol accounting bar and the sensitivity table.</p>
+<p><strong>Filters and export.</strong> Search by name, chain, or category; filter by category, chain, tier, verdict, and token status (pre-token or live-token). The live-token tab shows the 22 protocols that already have a token, with their market caps. Export the current view as CSV or JSON. Every view has a shareable URL: <code>#p=bumpin-trade</code> opens a venue&#x27;s detail, <code>#mode=pro</code> opens pro mode.</p>
+<h3 id="52-the-telegram-bot">5.2 The Telegram bot</h3>
+<p>Open <a href="https://t.me/penasol_bot">@penasol_bot</a> and send <code>/start</code>. The bot answers from the same daily board as the web app. It does not fetch live internet data; it reads the local board file, which is rebuilt every morning at 07:00 WIB.</p>
+<p><strong>Commands:</strong></p>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/start</code></td><td>Greeting plus the button menu</td></tr><tr><td><code>/top</code></td><td>Today&#x27;s top pick with verdict and profit per hour</td></tr><tr><td><code>/check &lt;name&gt;</code></td><td>Verdict card for one venue, e.g. <code>/check drift</code></td></tr><tr><td><code>/farm &lt;name&gt;</code></td><td>Full 10-step farm plan, e.g. <code>/farm bumpin-trade</code></td></tr><tr><td><code>/help</code></td><td>The command list and what the verdicts mean</td></tr><tr><td><code>/board</code></td><td>The full 17-row ranking</td></tr></tbody></table>
+<p><code>/top</code> today answers:</p>
+<blockquote>Top pick today: Bumpin Trade<br>Verdict: ✅ FARM<br>Profit: $98.34 per hour ($164.23 total)</blockquote>
+<p>&gt;</p>
+<blockquote>Bumpin Trade holds $3.7661M of TVL with no token yet. The model gives it 37% token odds and an implied value of $4.60867M if a token launches.</blockquote>
+<p>&gt;</p>
+<blockquote>See the full plan: /farm bumpin-trade</blockquote>
+<p><strong>Buttons.</strong> The <code>/start</code> menu has five rows: Top Pick; Check and Farm Plan (which open a two-column venue picker with all 17 venues); Board and Help; Web (opens https://pena-beta.vercel.app/ in the browser) and Docs (opens this documentation); Refresh (reloads the board). Tapping a button edits the same message instead of sending a new one; the back arrow returns to the main menu. In the picker, ✅ means FARM and ⚠️ means MARGINAL or SKIP.</p>
+<p><img src="images/bot-menu.png" alt="The bot&#x27;s start menu with its five rows of buttons" loading="lazy"></p>
+<p><strong><code>/check</code> answers with a verdict card.</strong> Implied value, token odds, likely range, net and net per hour, TVL, a one-paragraph explanation, a plan in short (set up, trade, close out), the plan cost and time, and the venue link.</p>
+<p><img src="images/bot-check.png" alt="A /check verdict card for Bumpin Trade" loading="lazy"></p>
+<p><strong><code>/farm</code> answers with the full 10-step plan.</strong> Each step has its own dollar cost and time cost, then the totals: total cost $1,934.35, total time about 1 hour 40 minutes, expected net $164.23 ($98.34 per hour).</p>
+<p><img src="images/bot-farm.png" alt="A /farm plan for Bumpin Trade, all ten steps" loading="lazy"></p>
+<p><em>Note on the bot screenshots: these three images are mockups in Telegram&#x27;s dark style, built from the bot&#x27;s real reply text, copied verbatim from the bot&#x27;s own formatter. They are not captures of a live Telegram client, because a live client cannot be screenshotted from this workspace. The text, the button labels, and the layout match the live bot exactly.</em></p>
+<p><strong>Limits.</strong> Each chat can send one <code>/check</code> or <code>/farm</code> per minute and at most 50 a day. <code>/start</code>, <code>/help</code>, and <code>/top</code> are never limited, and a refused request costs no quota. The bot only covers perps venues: meme coins cannot be searched, and SOL itself is Solana&#x27;s native token, not a venue, so <code>/check sol</code> says so in plain words. Commands need the <code>/</code> in front; a message without it is not a command.</p>
+<hr>
+<h2 id="6-advantages">6. Advantages</h2>
+<p><strong>Against checking by hand.</strong> Forty-nine protocols, three feeds, one model, one verdict. A manual check takes hours and still ends in a guess about what a token would be worth. Pena does the same work in seconds and shows every step.</p>
+<p><strong>Against a single score.</strong> Most tools hand you a number and ask you to trust it. Pena hands you the number, the range, the rank range, the peers it was priced against, and the test results that say how wrong the model usually is. You can disagree with it precisely, instead of vaguely.</p>
+<p><strong>Against farming by rumour.</strong> The verdict bar is a real opportunity cost: the same money in a T-bill plus $25 an hour for your time. A venue has to beat that, not just look popular. On 4 December, 13 of 17 venues are MARGINAL: they make money on paper, but not enough to be worth the hours. That is the answer most farming guides never give.</p>
+<p><strong>Against a black-box model.</strong> The model is fitted on named peers with named terms, tested held-out in two ways, and re-run 200 times with a fixed seed. The evidence is on the page, including the parts that look bad (the range honesty is below its stated coverage; the token odds barely beat the base rate). A model that reports its own misses is more useful than one that hides them.</p>
+<p><strong>Against a web-only tool.</strong> The same board lives in Telegram, where many Solana users already are. A farmer can check a venue from a chat without opening a browser, and the bot&#x27;s answers are short enough to read on a phone.</p>
+<p><strong>Free and private.</strong> No account, no wallet connection, no tracking. The web app and the bot are free to use. Pena never asks for a seed phrase, never asks to connect a wallet, and never moves money.</p>
+<hr>
+<h2 id="7-weaknesses-and-how-they-are-handled">7. Weaknesses and how they are handled</h2>
+<p>Pena is a model, not a promise. This section lists what is weak about it, honestly, and what is done about each weakness.</p>
+<p><strong>The model is wrong by a factor of two to four on a typical venue.</strong> Leave-one-out miss x4.12, walk-forward miss x2.63. That is the honest error of pricing a token that does not exist yet from 42 peers. Mitigation: the printed ranges are widened to the held-out error, not just the bootstrap spread; each row shows a rank range across 200 refits; and the verdict bar demands a large margin (T-bill plus $25 an hour), so a venue has to be clearly profitable, not marginally profitable, to earn FARM.</p>
+<p><strong>The printed ranges are slightly too narrow.</strong> 47.6% of later-listed caps fell inside the P25-P75 range (stated 50%) and 76.2% inside P10-P90 (stated 80%) on leave-one-out; walk-forward is 42.9% and 71.4%. Mitigation: the miss is printed on the page next to the stated coverage, so nobody mistakes the range for a guarantee.</p>
+<p><strong>Drift&#x27;s TVL is doubtful.</strong> DeFiLlama reports Drift at $540K, which is far below its real scale; the adapter probably counts a subset of its contracts. Mitigation: the number is shown as reported and flagged in the documentation, and Drift already has a token, so it sits in the live-token view and never enters the board or the peer fit as a pre-token row. The same caution applies to any venue whose TVL looks wrong against its reputation; the snapshot is only as good as its feeds.</p>
+<p><strong>Funding and open interest exist for only 2 of 49 venues.</strong> Only Phoenix and GMX Solana report them through the CoinGecko derivatives feed. Mitigation: funding and open interest are not model drivers, so their absence does not change any verdict. Where the feed has nothing, the detail panel says &quot;not reported&quot; and explains why, instead of showing a zero.</p>
+<p><strong>The derivatives fit has only 3 peers.</strong> Only Jupiter, GMX, and Drift have enough derivatives data to fit on, which is a hard data limit. Mitigation: the derivatives angle is disclosed as a limit and is not used to price anything. The model prices from TVL, growth, category, and age, where the peer set is 42.</p>
+<p><strong>TVL is total protocol TVL, not Solana-only.</strong> DeFiLlama reports a protocol&#x27;s TVL across all chains. A venue that is big on another chain looks bigger than its Solana presence. Mitigation: the choice is documented here and in the data notes. The category effect partly absorbs it, and the board is about Solana perps venues, so a venue with a large off-Solana footprint should be read with that in mind.</p>
+<p><strong>The peer set is historical and not re-fitted daily.</strong> The 42 peers were fitted on 3 December and are not re-fitted by the daily refresh; only the venue data moves. Mitigation: the daily refresh is deliberately limited to moving fields, and a full peer re-fit is separate judged work, because deciding which peers still belong in the set needs a human decision, not an automatic one.</p>
+<p><strong>Token odds are coarse and barely beat the base rate.</strong> Six odds values from 0.32 to 0.52, Brier 0.2412 held out against 0.2445 for the base rate. The odds carry a little signal, not much. Mitigation: the Brier score is printed beside the odds, and the implied value is always shown next to the if-it-launches value, so a reader can see how much of the number is odds and how much is size.</p>
+<p><strong>Funding rates cannot be refreshed.</strong> CoinGecko&#x27;s derivatives feed no longer returns the tickers the refresh used to compute a median funding rate, so funding keeps its old values and is never faked. Mitigation: the limitation is recorded in the refresh report, and funding is not a model input.</p>
+<p><strong>A token may never launch, and farming carries its own risks.</strong> The model prices a hypothetical. A venue can stay tokenless forever, a contract can be exploited, and a claim link can be a phishing copy. Mitigation: the page never says a token will launch; the farm plan verifies the venue from its official page, uses a fresh wallet, never signs an approval from a DM link, and carries an explicit exit rule (TVL below half, withdrawals paused, funding cost jumping).</p>
+<p><strong>The smallest venues are fragile.</strong> The bottom of the board has venues with $3 to $1,104 of TVL. Their modelled numbers are a few dollars and depend on tiny inputs. Mitigation: they are all MARGINAL with nets of $1.79 to $5.26, which the board itself shows is not worth anyone&#x27;s time. Their presence is honest accounting, not a recommendation.</p>
+<hr>
+<h2 id="8-faq">8. FAQ</h2>
+<p><strong>Does Pena guarantee a token will launch?</strong> No. Pena prices what a token would be worth <em>if</em> one launches, and how likely that is from the peers&#x27; record. No venue on the board is promised a token.</p>
+<p><strong>Is this financial advice?</strong> No. It is a decision tool with its workings shown. The verdicts are the output of a stated model on public data, and the model&#x27;s error is printed next to its answers.</p>
+<p><strong>Why is Bumpin Trade the top pick and not Phoenix?</strong> Phoenix is rank 1 by implied value ($13.17M, the biggest). The top pick is the FARM row with the highest net per hour, and that is Bumpin Trade at $98.34 an hour against Phoenix&#x27;s $41.85. Biggest and best-paying are different questions.</p>
+<p><strong>Why is a venue I know not on the board?</strong> Either it already has a token (check the live-token tab, 22 rows), it is below the $100K TVL watchlist floor, it recorded no TVL, or it is one of the five sunset venues that are never used as comparators (FlashTrade, Adrena, Zeta, Mango V3, Mango V4).</p>
+<p><strong>How fresh is the data?</strong> The board is rebuilt every morning at 07:00 WIB from DeFiLlama and CoinGecko. The snapshot date is printed at the top of the web app and in the data files. Today it is 4 December 2026.</p>
+<p><strong>Can I search for a meme coin?</strong> No. Pena only covers perps venues. <code>/check</code> for anything else answers that it does not know the place, and SOL itself is answered as Solana&#x27;s native token, not a venue.</p>
+<p><strong>Does the bot trade for me or move money?</strong> No. The bot only answers questions. It never asks for a wallet, a seed phrase, or a signature.</p>
+<p><strong>What do FARM, MARGINAL, and SKIP mean?</strong> FARM: the modelled net beats the T-bill return plus $25 an hour, so the farm pays. MARGINAL: the net is positive but does not clear that bar. SKIP: the net is zero or negative, the drop does not cover the fees.</p>
+<p><strong>What is the deposit rule?</strong> 0.05% of the venue&#x27;s TVL, between $50 and $2,000, plus one deepen top-up ($50 if the base deposit is $150 or more, otherwise $25). The sliders on the web app let you test a different deposit.</p>
+<p><strong>Is Pena free?</strong> Yes. The web app and the bot are free, with no account and no wallet connection.</p>
+<p><strong>What hackathon is this for?</strong> The Solana Perps and Prediction Markets Hackathon, Perps vertical, category &quot;Trading: bots and agents&quot;. Submission deadline 9 December 2026, 04:00 WIB. Prize pool $51,000. Judges: World, Phoenix, Solflare.</p>
+<hr>
+<h2 id="appendix-the-full-board-4-december-2026">Appendix: the full board, 4 December 2026</h2>
+<p>Snapshot 4 December 2026, model pena-1, board checksum <code>d176804e…</code>. 17 pre-token venues, 4 FARM / 13 MARGINAL / 0 SKIP. Rank ranges are the 10th-90th percentile across 200 bootstrap refits.</p>
+<table><thead><tr><th>#</th><th>Venue</th><th>Verdict</th><th>Net</th><th>$/hour</th><th>Implied value</th><th>Token odds</th><th>TVL</th><th>Rank range</th></tr></thead><tbody><tr><td>1</td><td>Phoenix Perp</td><td>FARM</td><td>$76.58</td><td>$41.85</td><td>$13,166,339</td><td>34%</td><td>$24,212,341</td><td>1-1</td></tr><tr><td>2</td><td>TurboFlow Perps</td><td>FARM</td><td>$163.33</td><td>$97.80</td><td>$7,675,375</td><td>37%</td><td>$6,688,176</td><td>2-2</td></tr><tr><td>3</td><td>Bumpin Trade</td><td>FARM</td><td>$164.23</td><td>$98.34</td><td>$4,608,668</td><td>37%</td><td>$3,766,095</td><td>3-4</td></tr><tr><td>4</td><td>BULK</td><td>FARM</td><td>$90.91</td><td>$45.46</td><td>$4,555,750</td><td>34%</td><td>$7,070,564</td><td>3-4</td></tr><tr><td>5</td><td>Pascal</td><td>MARGINAL</td><td>$27.60</td><td>$13.80</td><td>$785,397</td><td>32%</td><td>$1,656,124</td><td>5-9</td></tr><tr><td>6</td><td>Wasabi Perps</td><td>MARGINAL</td><td>$30.34</td><td>$18.17</td><td>$695,064</td><td>48%</td><td>$323,968</td><td>5-6</td></tr><tr><td>7</td><td>Lavarage</td><td>MARGINAL</td><td>$24.11</td><td>$14.44</td><td>$564,394</td><td>48%</td><td>$344,462</td><td>6-7</td></tr><tr><td>8</td><td>TRUE DEX</td><td>MARGINAL</td><td>$20.11</td><td>$10.06</td><td>$538,674</td><td>34%</td><td>$659,721</td><td>7-8</td></tr><tr><td>9</td><td>01</td><td>MARGINAL</td><td>$9.40</td><td>$5.63</td><td>$211,627</td><td>48%</td><td>$110,240</td><td>8-9</td></tr><tr><td>10</td><td>Cardboard Trade</td><td>MARGINAL</td><td>$2.81</td><td>$1.40</td><td>$63,441</td><td>34%</td><td>$76,441</td><td>10-10</td></tr><tr><td>11</td><td>Olive Exchange Perps</td><td>MARGINAL</td><td>$1.79</td><td>$0.89</td><td>$17,882</td><td>34%</td><td>$28,138</td><td>11-11</td></tr><tr><td>12</td><td>Defx</td><td>MARGINAL</td><td>$8.65</td><td>$5.18</td><td>$1,552</td><td>48%</td><td>$815</td><td>12-13</td></tr><tr><td>13</td><td>Chest Finance</td><td>MARGINAL</td><td>$5.26</td><td>$3.15</td><td>$1,390</td><td>52%</td><td>$1,104</td><td>12-14</td></tr><tr><td>14</td><td>Seeryx</td><td>MARGINAL</td><td>$2.87</td><td>$1.43</td><td>$766</td><td>32%</td><td>$910</td><td>13-14</td></tr><tr><td>15</td><td>Bubblegum</td><td>MARGINAL</td><td>$2.85</td><td>$1.42</td><td>$83</td><td>32%</td><td>$99</td><td>15-15</td></tr><tr><td>16</td><td>Rush Sports</td><td>MARGINAL</td><td>$3.19</td><td>$1.74</td><td>$21</td><td>32%</td><td>$24</td><td>16-16</td></tr><tr><td>17</td><td>Pokeliquid</td><td>MARGINAL</td><td>$4.61</td><td>$2.76</td><td>$3</td><td>39%</td><td>$3</td><td>17-17</td></tr></tbody></table>
+<p>The 22 live-token protocols set aside as priced comparators: Jupiter Perps ($778.6M market cap), GMX Solana ($89.1M), Mango V4/V3 ($35.2M), Dual ($15.3M), Drift ($7.07M), Parcl V2/V3 ($4.02M), PRDT ($2.39M), Ribbon ($1.05M), HXRO ($972K), Divvy ($192K), Zeta ($120K), FlashTrade ($85K), Adrena ($43K), Exotic ($31.6K), and PsyOptions, Hedgehog, Mooncake, Bust, DropCopy, Synthetify (market cap not reported).</p>
+<p><strong>Model constants (pena-1):</strong> 42 tokenised peers; leave-one-out miss x4.12 (flat x5.76); walk-forward miss x2.63 (flat x10.18); terms kept 5 of 6 (flat median, size curve, 7-day growth, category effect, age; chain count rejected); token odds Brier 0.218 in-sample, 0.241 held out, base 0.245; 20 of 47 peers launched (base rate 42.55%); range honesty P25-P75 47.6% LOO / 42.9% WF, P10-P90 76.2% LOO / 71.4% WF; bootstrap 200 refits, seed 20261203; deposit 0.05% of TVL ($50-$2,000); drop share 7%; T-bill 4%; time valued at $25 an hour; default horizon 8 weeks.</p>
+<p><strong>Links:</strong> web app https://pena-beta.vercel.app/ · bot https://t.me/penasol_bot · source https://github.com/SlametKoplingg/pena · docs https://pena-beta.vercel.app/docs/</p>
+<p><em>Pena is a decision tool built on public data. It is not financial advice, and it never promises that any token will launch.</em></p>
+</main>
+<footer>
+  Pena is a decision tool built on public data. It is not financial advice, and it never promises that any token will launch.
+  Data: DeFiLlama + CoinGecko. Snapshot 4 December 2026, refreshed daily at 07:00 WIB. Model pena-1.
+</footer>
+</body>
+</html>

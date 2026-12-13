@@ -1,0 +1,333 @@
+{
+  "date": "2026-12-13",
+  "changed": true,
+  "builder_ok": true,
+  "board_rows": 17,
+  "board_checksum": "99014948432c32d1b6de3ff844466eb9b6a7f7e981d485896038727217e077e6",
+  "verdicts": {
+    "FARM": 4,
+    "MARGINAL": 13
+  },
+  "top_pick": {
+    "name": "Bumpin Trade",
+    "slug": "bumpin-trade",
+    "net_per_hour_usd": 95.13
+  },
+  "old_top_pick": {
+    "name": "Bumpin Trade",
+    "slug": "bumpin-trade",
+    "net_per_hour_usd": 95.28
+  },
+  "top_pick_changed": false,
+  "verdict_changes": [],
+  "rank_changes": [],
+  "field_changes": 49,
+  "venues_changed": 25,
+  "changes": [
+    [
+      "jupiter-perpetual-exchange",
+      "tvl_usd",
+      512740195.15644693,
+      509003222.7085582
+    ],
+    [
+      "jupiter-perpetual-exchange",
+      "change_7d",
+      4.070150350400354,
+      5.136093797209469
+    ],
+    [
+      "phoenix-perp",
+      "tvl_usd",
+      26865644.23577494,
+      26857306.168272942
+    ],
+    [
+      "phoenix-perp",
+      "change_7d",
+      6.89616172410625,
+      6.908590226350171
+    ],
+    [
+      "gmx-solana",
+      "tvl_usd",
+      16525002.205536216,
+      16510545.315172782
+    ],
+    [
+      "gmx-solana",
+      "change_7d",
+      -13.458770142196784,
+      -13.409541473828924
+    ],
+    [
+      "bulk",
+      "tvl_usd",
+      7572135.143322368,
+      7572430.371989634
+    ],
+    [
+      "bulk",
+      "change_7d",
+      4.466105172550925,
+      4.470178183454834
+    ],
+    [
+      "turboflow-perps",
+      "tvl_usd",
+      6669081.482653385,
+      6670152.428084344
+    ],
+    [
+      "turboflow-perps",
+      "change_7d",
+      1.524085240980952,
+      1.5403883489132824
+    ],
+    [
+      "bumpin-trade",
+      "tvl_usd",
+      3596161.3055247865,
+      3596172.0442328285
+    ],
+    [
+      "bumpin-trade",
+      "change_7d",
+      0.44123369197610884,
+      0.12146360677876089
+    ],
+    [
+      "ribbon",
+      "tvl_usd",
+      2558198.952436033,
+      2537350.3630495584
+    ],
+    [
+      "ribbon",
+      "change_7d",
+      7.126923000215754,
+      6.30272504261913
+    ],
+    [
+      "pascal",
+      "tvl_usd",
+      1658681.1209529631,
+      1658647.9450027868
+    ],
+    [
+      "pascal",
+      "change_7d",
+      0.2900589355860461,
+      0.29455418218071827
+    ],
+    [
+      "true-dex",
+      "tvl_usd",
+      542493.400446473,
+      542759.2675220369
+    ],
+    [
+      "true-dex",
+      "change_7d",
+      -18.429901294997535,
+      -18.389925133852884
+    ],
+    [
+      "drift-trade",
+      "tvl_usd",
+      540223.6302002765,
+      540204.6776827618
+    ],
+    [
+      "drift-trade",
+      "change_7d",
+      -0.0008022848972473184,
+      0.0011794801326487914
+    ],
+    [
+      "psyoptions",
+      "tvl_usd",
+      436566.65394013084,
+      434669.0164500202
+    ],
+    [
+      "psyoptions",
+      "change_7d",
+      0.8033712983103385,
+      -0.23102056619225664
+    ],
+    [
+      "lavarage",
+      "tvl_usd",
+      307076.2264118967,
+      304306.7065658002
+    ],
+    [
+      "lavarage",
+      "change_7d",
+      2.3826256639349452,
+      3.2538046589613288
+    ],
+    [
+      "prdt",
+      "tvl_usd",
+      304749.8510788777,
+      302506.4339843806
+    ],
+    [
+      "prdt",
+      "change_7d",
+      7.694536606386876,
+      6.901742898526535
+    ],
+    [
+      "wasabi-perps",
+      "tvl_usd",
+      299498.66888432007,
+      298884.6119344529
+    ],
+    [
+      "wasabi-perps",
+      "change_7d",
+      2.4279420306908293,
+      2.466855801932752
+    ],
+    [
+      "flashtrade",
+      "tvl_usd",
+      202911.61864453377,
+      202902.22672310582
+    ],
+    [
+      "flashtrade",
+      "change_7d",
+      -2.5491430468916008,
+      -2.553653635283254
+    ],
+    [
+      "world",
+      "tvl_usd",
+      271419.47903395107,
+      268221.4218833432
+    ],
+    [
+      "world",
+      "change_7d",
+      19.12629383177476,
+      17.72266319638301
+    ],
+    [
+      "mooncake",
+      "tvl_usd",
+      26442.707422500374,
+      26413.223461851077
+    ],
+    [
+      "mooncake",
+      "change_7d",
+      -0.11628154211614117,
+      -3.3881532393690463
+    ],
+    [
+      "seeryx",
+      "tvl_usd",
+      814.0473264504265,
+      814.0555535511099
+    ],
+    [
+      "seeryx",
+      "change_7d",
+      -11.527781622574182,
+      -11.539251195099013
+    ],
+    [
+      "jupiter-perpetual-exchange",
+      "mcap_usd",
+      665111427,
+      673850227
+    ],
+    [
+      "gmx-solana",
+      "mcap_usd",
+      77310782,
+      77472774
+    ],
+    [
+      "drift-trade",
+      "mcap_usd",
+      5174930,
+      5211556
+    ],
+    [
+      "dual-finance",
+      "mcap_usd",
+      14136688,
+      14179703
+    ],
+    [
+      "mango-markets-v4-perps",
+      "mcap_usd",
+      32441918,
+      32441377
+    ],
+    [
+      "parcl-v2",
+      "mcap_usd",
+      3738044,
+      3714457
+    ],
+    [
+      "parcl-v3",
+      "mcap_usd",
+      3738044,
+      3714457
+    ],
+    [
+      "hxro-network",
+      "mcap_usd",
+      675341,
+      675330
+    ],
+    [
+      "mango-markets-v3",
+      "mcap_usd",
+      32441918,
+      32441377
+    ],
+    [
+      "zeta",
+      "mcap_usd",
+      123967,
+      131880
+    ],
+    [
+      "bulk",
+      "fees_24h_usd",
+      8599,
+      8749
+    ],
+    [
+      "gmx-solana",
+      "open_interest_usd",
+      117025630.47,
+      116967998.16
+    ],
+    [
+      "phoenix-perp",
+      "open_interest_usd",
+      88681139.01,
+      88845765.84
+    ]
+  ],
+  "sources_ok": {
+    "defillama_protocols": true,
+    "coingecko_markets": true,
+    "defillama_fees": true,
+    "coingecko_oi": true
+  },
+  "notes": [
+    "funding_rate_pct_8h NOT refreshable (CoinGecko derivatives returns no tickers) — kept old"
+  ],
+  "push_ok": false,
+  "push_sha": null
+}

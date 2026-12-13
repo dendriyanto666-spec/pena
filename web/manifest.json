@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-12-13",
+  "source": "DeFiLlama /api/protocols + CoinGecko /coins/markets, refreshed 2026-12-13 (daily refresh)",
+  "expected_watchlist": [
+    "phoenix-perp",
+    "bulk",
+    "turboflow-perps",
+    "bumpin-trade",
+    "pascal",
+    "true-dex",
+    "lavarage",
+    "wasabi-perps",
+    "01"
+  ],
+  "expected_count": 9,
+  "checksum": "873b79d7"
+}
